@@ -18,4 +18,4 @@ dso_dlfcn.c:(.text+0x2f): undefined reference to `dlclose'
 Module模式：搜索CMAKE_MODULE_PATH指定路径下的FindXXX.cmake文件，执行该文件从而找到XXX库。其中，具体查找库并给XXX_INCLUDE_DIRS和XXX_LIBRARIES两个变量赋值的操作由FindXXX.cmake模块完成（先搜索当前项目里面的Module文件夹里面提供的FindXXX.cmake，然后再搜索系统路径/usr/local/share/cmake-x.y/Modules/FindXXX.cmake）
 Config模式：搜索XXX_DIR指定路径下的XXXConfig.cmake文件，执行该文件从而找到XXX库。其中具体查找库并给XXX_INCLUDE_DIRS和XXX_LIBRARIES两个变量赋值的操作由XXXConfig.cmake模块完成。
 对于可能没有***.cmake和***Config.cmake的库文件，可以直接找到其头文件和库文件所在文件夹，直接进行路径赋值：
-**SET(LAPACK_DIR /usr/local/lib/) SET(LAPACK_INCLUDE_DIRS /usr/local/include) SET(LAPACK_LIBRARIES /usr/local/lib)**
+**SET(LAPACK_DIR /usr/local/lib/) SET(LAPACK_INCLUDE_DIR /usr/local/include) SET(LAPACK_LIBRARIES /usr/local/lib)**
