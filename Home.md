@@ -19,3 +19,11 @@ Module模式：搜索CMAKE_MODULE_PATH指定路径下的FindXXX.cmake文件，�
 Config模式：搜索XXX_DIR指定路径下的XXXConfig.cmake文件，执行该文件从而找到XXX库。其中具体查找库并给XXX_INCLUDE_DIRS和XXX_LIBRARIES两个变量赋值的操作由XXXConfig.cmake模块完成。
 对于可能没有***.cmake和***Config.cmake的库文件，可以直接找到其头文件和库文件所在文件夹，直接进行路径赋值：
 **SET(LAPACK_DIR /usr/local/lib/) SET(LAPACK_INCLUDE_DIR /usr/local/include) SET(LAPACK_LIBRARIES /usr/local/lib)**
+
+android编译示例：
+/home/share/chen/cmake-3.12.0-Linux-x86_64/bin/cmake -DCMAKE_INSTALL_PREFIX=/home/share/chen/gmssl-for-android/libevent-ssl-lib -DCMAKE_TOOLCHAIN_FILE=/home/share/chen/android-ndk-r16b/build/cmake/android.toolchain.cmake -DANDROID_ABI=armeabi -DANDROID_PLATFORM=android-14 -DOpenSSL_ROOT=/home/share/chen/gmssl-for-android/openssl/lib -DOPENSSL_INCLUDE_DIR=/home/share/chen/gmssl-for-android/openssl/include -DOPENSSL_CRYPTO_LIBRARY=/home/share/chen/gmssl-for-android/openssl/lib/libcrypto.a -DOPENSSL_SSL_LIBRARY=/home/share/chen/gmssl-for-android/openssl/lib/libssl.a -DEVENT__LIBRARY_TYPE=STATIC ..
+
+ios编译示例：
+cmake  -DCMAKE_TOOLCHAIN_FILE=../ios.toolchain.cmake -DPLATFORM=SIMULATOR64 -DENABLE_BITCODE=FALSE -DCMAKE_INSTALL_PREFIX=libs/simulator64_x86_64 \
+-DEVENT__DISABLE_REGRESS=ON -DEVENT__LIBRARY_TYPE=STATIC -DOpenSSL_ROOT=/Users/est/rutpbuild/ios-mac-borringssl/libs/simulator64_x86_64 \
+-DOPENSSL_INCLUDE_DIR=/Users/est/rutpbuild/ios-mac-borringssl/libs/include -DOPENSSL_LIBRARIES=ssl crypto ..
