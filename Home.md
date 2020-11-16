@@ -13,6 +13,7 @@ dso_dlfcn.c:(.text+0x11): undefined reference to `dlopen'
 dso_dlfcn.c:(.text+0x24): undefined reference to `dlsym'
 dso_dlfcn.c:(.text+0x2f): undefined reference to `dlclose'
 该问题主要是https-client和regess程序未添加链接-ld -lpthread，-lssl -lcrypto要写在-ldl -lpthread前面
+
 3.find_package采用两种模式搜索库：
 Module模式：搜索CMAKE_MODULE_PATH指定路径下的FindXXX.cmake文件，执行该文件从而找到XXX库。其中，具体查找库并给XXX_INCLUDE_DIRS和XXX_LIBRARIES两个变量赋值的操作由FindXXX.cmake模块完成（先搜索当前项目里面的Module文件夹里面提供的FindXXX.cmake，然后再搜索系统路径/usr/local/share/cmake-x.y/Modules/FindXXX.cmake）
 Config模式：搜索XXX_DIR指定路径下的XXXConfig.cmake文件，执行该文件从而找到XXX库。其中具体查找库并给XXX_INCLUDE_DIRS和XXX_LIBRARIES两个变量赋值的操作由XXXConfig.cmake模块完成。
